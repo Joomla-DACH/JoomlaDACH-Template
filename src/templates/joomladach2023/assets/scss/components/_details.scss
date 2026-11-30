@@ -1,1 +1,8 @@
-
+@include critical(true) {
+  summary {
+    display: list-item;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--jdach-darkblue);
+  }
+}
