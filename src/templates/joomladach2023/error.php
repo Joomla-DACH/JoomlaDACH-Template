@@ -21,6 +21,9 @@ if (!isset($this->error))
     $this->debug = false;
 }
 
+// Die Fehlerseite hat keinen Menüpunkt-Seitenklassen-Suffix, body bekommt die Klasse "default"
+$pageclass = '';
+
 // Load template CSS file
 
 // Set page title
@@ -29,8 +32,6 @@ $this->setTitle($this->error->getCode() . ' - ' . htmlspecialchars($this->error-
 $this->getWebAssetManager()->registerAndUseStyle(
     'template', 'templates/' . $this->template . '/assets/css/template.css'
 );
-$this->getWebAssetManager()->registerAndUseScript('aos', 'templates/' . $this->template . '/assets/js/aos.js', [],
-    ['async' => true], []);
 $this->getWebAssetManager()->registerAndUseScript(
     'template', 'templates/' . $this->template . '/assets/js/template.js', [], ['defer' => true], []
 );
