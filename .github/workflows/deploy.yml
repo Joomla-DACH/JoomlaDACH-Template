@@ -4,30 +4,67 @@ on:
   push:
     branches:
       - main
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Probelauf: rsync mit --dry-run, auf dem Server wird nichts geändert'
+        type: boolean
+        default: true
 
+permissions:
+  contents: read
+
+# Probeläufe bekommen eine eigene Gruppe, damit sie keinen wartenden echten Deploy ersetzen.
+concurrency:
+  group: deploy-${{ github.ref }}-${{ inputs.dry_run && 'dry-run' || 'live' }}
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
-    - uses: actions/checkout@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-    - name: Use Node.js
-      uses: actions/setup-node@v3
-      with:
-        node-version: '14.x'
+      - name: Use Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
 
-    - name: Build
-      run: |
-        npm install
-        gulp
+      - name: Install dependencies
+        run: npm ci
 
-    - name: Deploy to Server
-      uses: easingthemes/ssh-deploy@main
-      env:
+      - name: Build
+        run: npm run build
+
+      # rsync läuft mit --delete: fehlen die gebauten Dateien, wären sie auch auf dem Server weg.
+      - name: Check build output
+        run: |
+          for f in css/critical.css css/template.css js/template.min.js; do
+            if [ ! -s "src/templates/joomladach2023/assets/$f" ]; then
+              echo "::error::Build-Ergebnis fehlt oder ist leer: $f"
+              exit 1
+            fi
+          done
+
+      # Ein echter Deploy per Hand ist nur von main aus erlaubt, ein Probelauf von jedem Branch.
+      - name: Refuse manual deploy from other branches
+        if: github.event_name == 'workflow_dispatch' && !inputs.dry_run && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Echter Deploy nur von main. Für andere Branches dry_run aktiviert lassen."
+          exit 1
+
+      - name: Deploy to server
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+        uses: easingthemes/ssh-deploy@35647dbb6c84e9f4c4ff546acffbfe40e5650576 # v6.0.3
+        with:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          ARGS: "-rlgoDzvc -i --delete"
+          ARGS: ${{ inputs.dry_run && '-rlgoDzvc -i --delete --dry-run' || '-rlgoDzvc -i --delete' }}
           SOURCE: "src/templates/joomladach2023/"
           REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
           REMOTE_USER: ${{ secrets.REMOTE_USER }}
