@@ -21,9 +21,6 @@ if (!isset($this->error))
     $this->debug = false;
 }
 
-// Die Fehlerseite hat keinen Menüpunkt-Seitenklassen-Suffix, body bekommt die Klasse "default"
-$pageclass = '';
-
 // Load template CSS file
 
 // Set page title
@@ -53,7 +50,7 @@ $this->getWebAssetManager()->registerAndUseScript(
             ); ?>" rel="stylesheet" type="text/css"/>
     <?php endif; ?>
 </head>
-<body class="<?php echo $pageclass ? htmlspecialchars($pageclass) : 'default'; ?>">
+<body class="default">
 <header class="headerbar">
     <div class="headerbar__content contentcontainer">
         <div class="headerbar__content-mainbar">
