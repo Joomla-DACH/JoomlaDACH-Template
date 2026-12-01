@@ -2,10 +2,8 @@ const { pipeline } = require('stream');
 const gulp = require('gulp');
 const sass = require('gulp-sass')(require('sass'));
 const cleanCSS = require('gulp-clean-css');
-const sourcemaps = require('gulp-sourcemaps');
 const babel = require('gulp-babel');
 const concat = require('gulp-concat');
-const merge = require('gulp-merge');
 const strip = require('gulp-strip-comments');
 
 // pipeline statt .pipe(), damit ein Sass-Fehler bei gulp ankommt, ausgegeben wird und den Build abbricht.
@@ -30,20 +28,17 @@ gulp.task('parse-critical-scss', function(done) {
     );
 });
 
-gulp.task('parse-script', function() {
-  return merge(
-    gulp.src(['src/templates/joomladach2023/assets/js/template.js'])
-      .pipe(sourcemaps.init())
-      .pipe(babel({
-        presets: ['@babel/env']
-      }))
-      .pipe(sourcemaps.write())
-  )
-    .pipe(sourcemaps.init({loadMaps: true}))
-    .pipe(strip())
-    .pipe(concat('template.min.js'))
-    .pipe(sourcemaps.write('.'))
-    .pipe(gulp.dest('src/templates/joomladach2023/assets/js'));
+gulp.task('parse-script', function(done) {
+    pipeline(
+        gulp.src('src/templates/joomladach2023/assets/js/template.js', {sourcemaps: true}),
+        babel({
+            presets: ['@babel/env']
+        }),
+        strip(),
+        concat('template.min.js'),
+        gulp.dest('src/templates/joomladach2023/assets/js', {sourcemaps: '.'}),
+        done
+    );
 });
 
 gulp.task('watch', function() {
