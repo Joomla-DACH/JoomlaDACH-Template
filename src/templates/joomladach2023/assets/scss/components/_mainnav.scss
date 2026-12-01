@@ -98,6 +98,12 @@
               transition: .25s ease-in-out;
               opacity: 0;
               transform: translateY(4px);
+              // Punkte des Untermenüs nacheinander einblenden
+              @for $i from 1 through 12 {
+                &:nth-child(#{$i}) {
+                  transition-delay: calc(.05s * #{$i});
+                }
+              }
               > a {
                 color: #fff;
                 transition: .25s ease-in-out;
