@@ -41,5 +41,42 @@
         }
       }
     }
+    // Bild-Variante (Modul-Layout "advent"): kein Hintergrundbild hinter dem Raster
+    &:not(.advent-bg) {
+      .mod-articles-advent-item-content {
+        // Verschlossenes Türchen: Kachel in Template-Farbe statt abgedunkeltem Hintergrundbild
+        > span {
+          background: var(--jdach-darkblue);
+          mix-blend-mode: normal;
+          border-color: var(--jdach-lightblue);
+        }
+        // Offenes Türchen: Bild füllt die Kachel
+        > .advent-link {
+          width: 100%;
+          padding: 0;
+          border: 0;
+          transition: .25s ease-in-out;
+          &:hover,
+          &:focus {
+            transform: scale(1.1);
+          }
+          > span {
+            height: 100%;
+            background: var(--jdach-lightblue);
+          }
+        }
+        .advent-item-image {
+          width: 100%;
+          height: 100%;
+          margin: 0;
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+          }
+        }
+      }
+    }
   }
 }

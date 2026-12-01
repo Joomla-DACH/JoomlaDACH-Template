@@ -34,6 +34,23 @@ $assocParam        = (Associations::isEnabled() && $params->get('show_associatio
 $currentDate       = Factory::getDate()->format('Y-m-d H:i:s');
 $isNotPublishedYet = $this->item->publish_up > $currentDate;
 $isExpired         = !is_null($this->item->publish_down) && $this->item->publish_down < $currentDate;
+
+// Adventskalender: Sicherheitsnetz, falls ein Türchen ohne das Layout "advent" aufgerufen wird.
+// Vor dem Tag aus dem Feld "adventdate" gibt advent.php nur den Hinweis aus.
+if (!$canEdit) {
+    foreach ($this->item->jcfields ?? [] as $jcfield) {
+        if (
+            $jcfield->name === 'adventdate'
+            && (string) $jcfield->rawvalue !== ''
+            && HTMLHelper::_('date', $jcfield->rawvalue, 'Y-m-d') > HTMLHelper::_('date', 'now', 'Y-m-d')
+        ) {
+            $this->setLayout('advent');
+            echo $this->loadTemplate();
+
+            return;
+        }
+    }
+}
 ?>
 <div class="com-content-article item-page<?php echo $this->pageclass_sfx; ?>" itemscope itemtype="https://schema.org/Article">
   <meta itemprop="inLanguage" content="<?php echo ($this->item->language === '*') ? Factory::getApplication()->get('language') : $this->item->language; ?>">
