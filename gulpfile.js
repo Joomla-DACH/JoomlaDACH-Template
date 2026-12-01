@@ -6,7 +6,8 @@ const babel = require('gulp-babel');
 const concat = require('gulp-concat');
 const strip = require('gulp-strip-comments');
 
-// pipeline statt .pipe(), damit ein Sass-Fehler bei gulp ankommt, ausgegeben wird und den Build abbricht.
+// Alle Tasks nutzen pipeline statt .pipe(): Nur so kommt z.B. ein Sass-Fehler bei gulp an,
+// wird ausgegeben und bricht den Build ab (bei watch wird er nur geloggt).
 gulp.task('parse-template-scss', function(done) {
     pipeline(
         gulp.src('src/templates/joomladach2023/assets/scss/template.scss'),
@@ -17,7 +18,6 @@ gulp.task('parse-template-scss', function(done) {
     );
 });
 
-// pipeline statt .pipe(), damit ein Sass-Fehler bei gulp ankommt, ausgegeben wird und den Build abbricht.
 gulp.task('parse-critical-scss', function(done) {
     pipeline(
         gulp.src('src/templates/joomladach2023/assets/scss/critical.scss'),

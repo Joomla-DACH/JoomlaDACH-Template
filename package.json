@@ -1,7 +1,7 @@
 {
-  "name": "JoomlaDach-2023",
+  "name": "joomladach-template",
   "version": "1.0.0",
-  "description": "Joomla-Template for Joomla DACH 2023",
+  "description": "Joomla-Template der Joomla.DACH-Website",
   "private": true,
   "main": "gulpfile.js",
   "scripts": {
