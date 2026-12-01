@@ -11,7 +11,7 @@ gulp.task('parse-template-scss', function(done) {
     pipeline(
         gulp.src('src/templates/joomladach2023/assets/scss/template.scss'),
         sass(),
-        cleanCSS({compatibility: 'ie11'}),
+        cleanCSS(),
         gulp.dest('src/templates/joomladach2023/assets/css'),
         done
     );
@@ -22,7 +22,7 @@ gulp.task('parse-critical-scss', function(done) {
     pipeline(
         gulp.src('src/templates/joomladach2023/assets/scss/critical.scss'),
         sass(),
-        cleanCSS({compatibility: 'ie11'}),
+        cleanCSS(),
         gulp.dest('src/templates/joomladach2023/assets/css'),
         done
     );
