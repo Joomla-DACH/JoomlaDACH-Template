@@ -29,8 +29,10 @@ Gulp muss nicht global installiert werden, es kommt über die Projekt-Abhängigk
 * `npm ci` ausführen
 
 ### Assets bauen
-* `npm run build` baut `template.css`, `critical.css` und `template.min.js`
-* `npm run watch` baut bei Änderungen an SCSS oder `template.js` neu
+* `npm run build` baut `template.css` und `critical.css`
+* `npm run watch` baut bei Änderungen an der SCSS neu
+
+`assets/js/template.js` wird nicht gebaut, Joomla lädt die Datei direkt.
 
 ### SCSS
 Die SCSS nutzt das Sass-Modulsystem (`@use`, kein `@import`).

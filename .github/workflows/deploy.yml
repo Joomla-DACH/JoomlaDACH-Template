@@ -45,7 +45,7 @@ jobs:
       # rsync läuft mit --delete: fehlen die gebauten Dateien, wären sie auch auf dem Server weg.
       - name: Check build output
         run: |
-          for f in css/critical.css css/template.css js/template.min.js; do
+          for f in css/critical.css css/template.css; do
             if [ ! -s "src/templates/joomladach2023/assets/$f" ]; then
               echo "::error::Build-Ergebnis fehlt oder ist leer: $f"
               exit 1
