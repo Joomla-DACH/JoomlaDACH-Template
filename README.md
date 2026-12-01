@@ -18,14 +18,26 @@ Um das Template weiter zu entwickeln, ist es nötig die lokale Entwicklungsumgeb
 
 ### System-Voraussetzungen
 * Git Client
-* NodeJS LTS, aktuell z.B. 18.x
-* Gulp, ggf. installiert über npm install -g gulp
+* Node.js 24 (siehe `.nvmrc`, z.B. `nvm use`)
 * IDE der Wahl
+
+Gulp muss nicht global installiert werden, es kommt über die Projekt-Abhängigkeiten.
 
 ### Erste Schritte für die Vorbereitung
 * Repository Clonen
 * Mit der Kommandozeile in das Repository wechseln
-* npm install ausführen
+* `npm ci` ausführen
 
 ### Assets bauen
-* gulp bzw. gulp watch ausführen
+* `npm run build` baut `template.css`, `critical.css` und `template.min.js`
+* `npm run watch` baut bei Änderungen an SCSS oder `template.js` neu
+
+## Deployment
+Die GitHub Action `.github/workflows/deploy.yml` baut bei jedem Pull Request die Assets (ohne Deploy).
+Bei jedem Push auf `main` wird gebaut und `src/templates/joomladach2023/` per rsync mit `--delete` auf den Server übertragen.
+Dateien im Template-Ordner auf dem Server, die nicht im Repository sind, werden dabei gelöscht.
+
+Über "Run workflow" lässt sich die Action auch von Hand starten. Standard ist ein Probelauf (`dry_run`),
+der nur im Log zeigt, was rsync ändern bzw. löschen würde. Ein echter Deploy per Hand ist nur von `main` aus möglich.
+
+Module (`src/modules`), Plugins (`src/plugins`) und `src/media` werden nicht automatisch deployt.
