@@ -13,6 +13,11 @@
     'right' '2' '1';
 
   .imagetext {
+    // Styles
+    display: flex;
+    flex-direction: column;
+    background: var(--backgroundcolor);
+    color: var(--color);
     // Variables
     @each $background, $color in $backgrounds {
       &.bg-#{$background} {
@@ -37,11 +42,6 @@
         --ordercontent: #{$ordercontent};
       }
     }
-    // Styles
-    display: flex;
-    flex-direction: column;
-    background: var(--backgroundcolor);
-    color: var(--color);
     @for $i from 1 through 6 {
       h#{$i}
       .h#{$i} {
