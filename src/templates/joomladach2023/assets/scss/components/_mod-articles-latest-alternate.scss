@@ -1,3 +1,6 @@
+@use '../mixins/critical' as *;
+@use '../mixins/breakpoints' as *;
+
 @include critical(true) {
   .mod-articles-latest-alternate {
     display: grid;

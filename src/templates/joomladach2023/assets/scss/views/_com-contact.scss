@@ -1,3 +1,5 @@
+@use '../mixins/breakpoints' as *;
+
 .com-contact {
     --minheaderheight: 300px;
     --maxcontentwidth: 1140px;

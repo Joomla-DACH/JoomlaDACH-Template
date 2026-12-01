@@ -1,3 +1,5 @@
+@use '../mixins/critical' as *;
+
 @include critical(true) {
   $bordercolors:
     'lightblue' '#25304F',

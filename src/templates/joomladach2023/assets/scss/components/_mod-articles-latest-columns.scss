@@ -1,3 +1,5 @@
+@use '../mixins/critical' as *;
+
 @include critical(true) {
   .mod-articles-latest-columns {
     align-items: start;

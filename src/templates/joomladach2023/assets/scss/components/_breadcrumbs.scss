@@ -1,3 +1,5 @@
+@use '../mixins/breakpoints' as *;
+
 .mod-breadcrumbs__wrapper {
   ol {
     padding: 0;
