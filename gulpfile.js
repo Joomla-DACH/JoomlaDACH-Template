@@ -1,3 +1,4 @@
+const { pipeline } = require('stream');
 const gulp = require('gulp');
 const sass = require('gulp-sass')(require('sass'));
 const cleanCSS = require('gulp-clean-css');
@@ -7,18 +8,26 @@ const concat = require('gulp-concat');
 const merge = require('gulp-merge');
 const strip = require('gulp-strip-comments');
 
-gulp.task('parse-template-scss', function() {
-    return gulp.src('src/templates/joomladach2023/assets/scss/template.scss')
-        .pipe(sass())
-        .pipe(cleanCSS({compatibility: 'ie11'}))
-        .pipe(gulp.dest('src/templates/joomladach2023/assets/css'))
+// pipeline statt .pipe(), damit ein Sass-Fehler bei gulp ankommt, ausgegeben wird und den Build abbricht.
+gulp.task('parse-template-scss', function(done) {
+    pipeline(
+        gulp.src('src/templates/joomladach2023/assets/scss/template.scss'),
+        sass(),
+        cleanCSS({compatibility: 'ie11'}),
+        gulp.dest('src/templates/joomladach2023/assets/css'),
+        done
+    );
 });
 
-gulp.task('parse-critical-scss', function() {
-    return gulp.src('src/templates/joomladach2023/assets/scss/critical.scss')
-        .pipe(sass())
-        .pipe(cleanCSS({compatibility: 'ie11'}))
-        .pipe(gulp.dest('src/templates/joomladach2023/assets/css'))
+// pipeline statt .pipe(), damit ein Sass-Fehler bei gulp ankommt, ausgegeben wird und den Build abbricht.
+gulp.task('parse-critical-scss', function(done) {
+    pipeline(
+        gulp.src('src/templates/joomladach2023/assets/scss/critical.scss'),
+        sass(),
+        cleanCSS({compatibility: 'ie11'}),
+        gulp.dest('src/templates/joomladach2023/assets/css'),
+        done
+    );
 });
 
 gulp.task('parse-script', function() {
