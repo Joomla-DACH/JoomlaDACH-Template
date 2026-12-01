@@ -1,7 +1,7 @@
 {
-  "name": "JoomlaDach-2023",
+  "name": "joomladach-template",
   "version": "1.0.0",
-  "description": "Joomla-Template for Joomla DACH 2023",
+  "description": "Joomla-Template der Joomla.DACH-Website",
   "private": true,
   "main": "gulpfile.js",
   "scripts": {
@@ -12,19 +12,10 @@
     "node": ">=20.19"
   },
   "devDependencies": {
-    "@babel/core": "^7.21.4",
-    "@babel/preset-env": "^7.21.4",
     "gulp": "^5.0.1",
-    "gulp-babel": "^8.0.0",
     "gulp-clean-css": "^4.3.0",
-    "gulp-concat": "^2.6.1",
-    "gulp-merge": "^0.1.1",
-    "gulp-sass": "^5.1.0",
-    "gulp-sourcemaps": "^3.0.0",
-    "gulp-strip-comments": "^2.5.2",
-    "jquery": "^3.6.4",
-    "lib-sass-data-uri": "0.0.5",
-    "sass": "^1.62.0"
+    "gulp-sass": "^6.0.1",
+    "sass": "^1.108.2"
   },
   "author": "",
   "license": "ISC"

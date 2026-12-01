@@ -1,3 +1,6 @@
+@use '../mixins/critical' as *;
+@use '../mixins/breakpoints' as *;
+
 @include critical(true) {
   @include lg {
     .headerbar__content-mainnav {
@@ -95,8 +98,9 @@
               transition: .25s ease-in-out;
               opacity: 0;
               transform: translateY(4px);
+              // Punkte des Untermenüs nacheinander einblenden
               @for $i from 1 through 12 {
-                > &:nth-child(#{$i}) {
+                &:nth-child(#{$i}) {
                   transition-delay: calc(.05s * #{$i});
                 }
               }

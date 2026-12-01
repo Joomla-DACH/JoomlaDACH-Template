@@ -1,3 +1,6 @@
+@use '../mixins/critical' as *;
+@use '../mixins/breakpoints' as *;
+
 @include critical(true) {
   $backgrounds: ('darkblue': '#fff', 'midblue': '#fff', 'lightblue': '#25304F', 'yellow': '#25304F', 'green': '#25304F', 'red': '#fff');
   $imagewidths: ('xlarge': '67%', 'large': '50%', 'default': '40%', 'small': '33%', 'xsmall': '25%');
@@ -10,6 +13,11 @@
     'right' '2' '1';
 
   .imagetext {
+    // Styles
+    display: flex;
+    flex-direction: column;
+    background: var(--backgroundcolor);
+    color: var(--color);
     // Variables
     @each $background, $color in $backgrounds {
       &.bg-#{$background} {
@@ -34,11 +42,6 @@
         --ordercontent: #{$ordercontent};
       }
     }
-    // Styles
-    display: flex;
-    flex-direction: column;
-    background: var(--backgroundcolor);
-    color: var(--color);
     @for $i from 1 through 6 {
       h#{$i}
       .h#{$i} {

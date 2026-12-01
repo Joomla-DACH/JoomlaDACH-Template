@@ -1,3 +1,6 @@
+@use '../mixins/critical' as *;
+@use '../mixins/breakpoints' as *;
+
 @include critical(true) {
   .com-content-category-blog {
     --minheaderheight: 300px;

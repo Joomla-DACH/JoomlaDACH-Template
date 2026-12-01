@@ -1,3 +1,6 @@
+@use '../mixins/critical' as *;
+@use '../mixins/breakpoints' as *;
+
 @include critical(true) {
   .interviewpage {
     .item-image {

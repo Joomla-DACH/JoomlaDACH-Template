@@ -1,3 +1,7 @@
+@use '../variables' as *;
+@use '../mixins/critical' as *;
+@use '../mixins/breakpoints' as *;
+
 @include critical(true) {
   html,
   body {

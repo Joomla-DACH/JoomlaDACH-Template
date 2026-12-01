@@ -1,0 +1,23 @@
+# Jeder gemergte Update-PR geht sofort live (Deploy bei Push auf main).
+# Minor- und Patch-Updates kommen gebündelt, Major-Updates einzeln.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      npm-minor-patch:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions-minor-patch:
+        update-types:
+          - minor
+          - patch

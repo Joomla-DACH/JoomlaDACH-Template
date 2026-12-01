@@ -1,20 +1,4 @@
-// Breakpoints
-
-// Small tablets and large smartphones (landscape view)
-$screen-sm-min: 576px;
-
-// Small tablets (portrait view)
-$screen-md-min: 768px;
-
-// Tablets and small desktops
-$screen-lg-min: 992px;
-
-// Large tablets and desktops
-$screen-xl-min: 1320px;
-
-// Large tablets and desktops
-$screen-xxl-min: 1680px;
-
+@use 'mixins/breakpoints' as *;
 
 // Color
 
@@ -31,7 +15,7 @@ $screen-xxl-min: 1680px;
 
 // Typo
 :root {
-  --jdach-basefont: 'Source Sans Pro', sans-serif;
+  --jdach-basefont: "Source Sans Pro", sans-serif;
   --size-xxl: 1.667rem;
   --size-xl: 1.33rem;
   --size-lg: 1.11rem;
