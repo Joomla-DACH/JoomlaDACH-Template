@@ -42,12 +42,6 @@
         --ordercontent: #{$ordercontent};
       }
     }
-    @for $i from 1 through 6 {
-      h#{$i}
-      .h#{$i} {
-        color: var(--color);
-      }
-    }
     @include md {
       flex-direction: row;
     }
