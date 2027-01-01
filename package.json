@@ -15,7 +15,7 @@
     "gulp": "^5.0.1",
     "gulp-clean-css": "^4.3.0",
     "gulp-sass": "^6.0.1",
-    "sass": "^1.108.2"
+    "sass": "^2.3.0"
   },
   "author": "",
   "license": "ISC"
